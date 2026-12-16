@@ -1,365 +1,112 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suraj Mohite</title>
-    
-    <link rel="icon" type="image/png" href="assets/images/cloud-computing.png">
-
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Mohite · Senior CloudOps Engineer</title>
+<meta name="description" content="Suraj Mohite, Senior CloudOps Engineer in Pune. AWS, Kubernetes, Terraform, DevOps and AIOps.">
+<link rel="icon" type="image/png" href="assets/images/cloud-computing.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#home">suraj<span>.</span>cloud</a>
+  <ul class="links">
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="tools">
+    <button class="icon-btn" id="theme" aria-label="Toggle theme">☀</button>
+    <button class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav></div></header>
 
-    <div class="social-sidebar">
-        <a href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank" class="social-icon">
-            <i class="fab fa-linkedin-in"></i>
-        </a>
-        <a href="https://github.com/Surajmohite16" target="_blank" class="social-icon">
-            <i class="fab fa-github"></i>
-        </a>
-        <a href="mailto:surajmohite405@gmail.com" class="social-icon">
-            <i class="fas fa-envelope"></i>
-        </a>
-        <a href="https://www.instagram.com/" target="_blank" class="social-icon">
-            <i class="fab fa-instagram"></i>
-        </a>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <p class="eyebrow">Hello, I'm</p>
+    <h1>Suraj Mohite</h1>
+    <p class="role">Senior CloudOps Engineer</p>
+    <p class="lead">I design secure, scalable and intelligent cloud platforms with AWS, Kubernetes, DevOps and AIOps.</p>
+    <div class="btns"><a class="btn primary" href="#projects">View Projects</a><a class="btn" href="docs/your_resume.pdf" target="_blank" rel="noopener">Download Resume</a></div>
+    <div class="badges"><span>AWS</span><span>Kubernetes</span><span>Terraform</span><span>ArgoCD</span><span>CI/CD</span></div>
+  </div>
+  <div class="avatar"><img src="assets/images/profile-pic.jpeg" alt="Portrait of Suraj Mohite"></div>
+</div></section>
+
+<section id="about"><div class="wrap reveal">
+  <p class="eyebrow">About</p><h2>Building reliable cloud platforms</h2>
+  <div class="about">
+    <div>
+      <p>I'm a Senior CloudOps Engineer with 4+ years of experience designing, deploying and managing secure, highly available infrastructure on AWS. I focus on cloud operations, infrastructure automation, containers, Kubernetes and DevOps practices.</p>
+      <p>My work spans enterprise-grade architectures, CI/CD pipelines, infrastructure as code (Terraform, CloudFormation), cost optimisation, and proactive monitoring and incident management.</p>
+      <p>I'm continuously growing in Cloud Architecture, SRE, Platform Engineering, AIOps and MLOps, aiming to build modern, automated and resilient cloud ecosystems.</p>
     </div>
-    <div id="particles-js"></div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">4+</b><span>Years of experience</span></div>
+      <div class="stat"><b data-count="50">50+</b><span>Servers administered</span></div>
+      <div class="stat"><b data-count="3">3</b><span>AWS certifications</span></div>
+    </div>
+  </div>
+</div></section>
 
-    <header>
-        <nav class="navbar">
-            <a href="#" class="nav-logo">Suraj Mohite</a>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-right">
-                <button id="theme-toggle" class="theme-toggle-button">
-                    <i class="fas fa-sun"></i> </button>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
-            </div>
-        </nav>
-    </header>
+<section id="skills"><div class="wrap reveal">
+  <p class="eyebrow">Skills</p><h2>Technical toolkit</h2>
+  <h3 class="cat">AWS services</h3><div class="grid-skills"><div class="skill"><img src="https://api.iconify.design/logos:aws-ec2.svg" alt="" loading="lazy"><span>EC2</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-s3.svg" alt="" loading="lazy"><span>S3</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-vpc.svg" alt="" loading="lazy"><span>VPC</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-lambda.svg" alt="" loading="lazy"><span>Lambda</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-rds.svg" alt="" loading="lazy"><span>RDS</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-iam.svg" alt="" loading="lazy"><span>IAM</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-eks.svg" alt="" loading="lazy"><span>EKS</span></div><div class="skill"><img src="https://api.iconify.design/logos:aws-cloudformation.svg" alt="" loading="lazy"><span>CloudFormation</span></div></div>
+  <h3 class="cat">DevOps tools</h3><div class="grid-skills"><div class="skill"><img src="https://api.iconify.design/logos:docker-icon.svg" alt="" loading="lazy"><span>Docker</span></div><div class="skill"><img src="https://api.iconify.design/logos:kubernetes.svg" alt="" loading="lazy"><span>Kubernetes</span></div><div class="skill"><img src="https://api.iconify.design/logos:jenkins.svg" alt="" loading="lazy"><span>Jenkins</span></div><div class="skill"><img src="https://api.iconify.design/logos:terraform-icon.svg" alt="" loading="lazy"><span>Terraform</span></div><div class="skill"><img src="https://api.iconify.design/logos:ansible.svg" alt="" loading="lazy"><span>Ansible</span></div><div class="skill"><img src="https://api.iconify.design/logos:git-icon.svg" alt="" loading="lazy"><span>Git</span></div><div class="skill"><img src="https://api.iconify.design/logos:prometheus.svg" alt="" loading="lazy"><span>Prometheus</span></div><div class="skill"><img src="https://api.iconify.design/logos:grafana.svg" alt="" loading="lazy"><span>Grafana</span></div></div>
+</div></section>
 
-    <main>
-        <section id="home" class="hero-section">
-            <div class="hero-content">
-                <p class="greeting">Hello, I'm</p>
-                <h1>Suraj Mohite</h1>
-                <p class="subtitle">Senior Cloud-Ops Engineer</p>
-                <p>Designing Secure, Scalable & Intelligent Cloud Platforms with AWS, Kubernetes, DevOps, and AIOps.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="cta-button primary">View My Projects</a>
-                    <a href="#contact" class="cta-button secondary">Get In Touch</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <img src="assets/images/profile-pic.jpeg" alt="Your Profile Picture">
-            </div>
-        </section>
+<section id="projects"><div class="wrap reveal">
+  <p class="eyebrow">Projects</p><h2>Selected work</h2>
+  <div class="projects">
+    <article class="card"><div class="no">01</div><h3>Serverless Web App on AWS</h3><p>Scalable serverless application using Lambda, API Gateway, DynamoDB and S3, delivered through a CodePipeline CI/CD flow.</p><div class="tags"><span>Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>CodePipeline</span></div></article>
+    <article class="card"><div class="no">02</div><h3>Kubernetes on EKS</h3><p>Highly available EKS cluster provisioned with Terraform, with Prometheus and Grafana for monitoring.</p><div class="tags"><span>EKS</span><span>Terraform</span><span>Prometheus</span><span>Grafana</span></div></article>
+    <article class="card"><div class="no">03</div><h3>Configuration with Ansible</h3><p>Playbooks that provision and configure EC2 instances, install dependencies and deploy applications automatically.</p><div class="tags"><span>Ansible</span><span>EC2</span><span>Bash</span><span>Linux</span></div></article>
+    <article class="card"><div class="no">04</div><h3>Infrastructure as Code with Terraform</h3><p>Reusable Terraform modules for repeatable AWS environments. <em>(Edit this description.)</em></p><div class="tags"><span>Terraform</span><span>AWS</span><span>IaC</span></div></article>
+    <article class="card"><div class="no">05</div><h3>CloudFormation Stacks</h3><p>Declarative AWS stacks for consistent, auditable deployments. <em>(Edit this description.)</em></p><div class="tags"><span>CloudFormation</span><span>AWS</span><span>IaC</span></div></article>
+    <article class="card"><div class="no">06</div><h3>Automation with Lambda</h3><p>Event-driven Python automation for operational tasks and cost control. <em>(Edit this description.)</em></p><div class="tags"><span>Lambda</span><span>Python</span><span>EventBridge</span></div></article>
+  </div>
+</div></section>
 
-        <section id="about" class="content-section">
-            <div class="container">
-                <h2>About Me</h2>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>I'm a Senior Cloud-Ops Engineer with 4+ years of experience in designing, deploying, and managing secure, scalable, and highly available cloud infrastructure on Amazon Web Services (AWS). I specialize in cloud operations, infrastructure automation, containerization, Kubernetes, and DevOps practices, helping organizations build reliable, production-ready environments.</p>
-                        <p>Throughout my career, I've worked on architecting and maintaining enterprise-grade cloud solutions, implementing CI/CD pipelines, automating infrastructure provisioning, optimizing cloud costs, and ensuring high availability through proactive monitoring and incident management. My expertise spans modern cloud technologies, including AWS, Kubernetes, Docker, Infrastructure as Code (Terraform/CloudFormation), Linux, and cloud security best practices.</p>
-                        <p>I enjoy solving complex infrastructure challenges, automating repetitive tasks, and building resilient platforms that improve operational efficiency, scalability, and reliability. Whether it's deploying cloud-native applications, managing Kubernetes clusters, or designing secure AWS architectures, I focus on delivering solutions that align with business goals while maintaining performance, security, and cost optimization.</p>
-                        <p>I am continuously expanding my expertise in Cloud Architecture, DevOps, Site Reliability Engineering (SRE), Platform Engineering, AIOps, and MLOps with the goal of building modern, automated, and highly resilient cloud ecosystems.</p>
-                        
-                        <a href="your_resume.pdf" target="_blank" class="cta-button small">Download Resume <i class="fas fa-download"></i></a>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <h3 data-target="4">0+</h3>
-                            <p>Years of Experience</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3 data-target="100">0+</h3>
-                            <p>Projects Managing</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3 data-target="3">0+</h3>
-                            <p>AWS Certifications</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="experience"><div class="wrap reveal">
+  <p class="eyebrow">Experience</p><h2>Work &amp; certifications</h2>
+  <div class="exp">
+    <div class="job">
+      <h3>Senior CloudOps Engineer</h3>
+      <p class="meta">Hostin Services Pvt. Ltd. (cloud.in) · April 2022 – Present</p>
+      <ul>
+        <li>Designed and managed highly available AWS infrastructure: EC2, VPC, ALB, S3, RDS, CloudFront, IAM, Lambda.</li>
+        <li>Automated infrastructure and deployments with Terraform, CloudFormation, Python and CI/CD (Jenkins, GitHub Actions, CodePipeline).</li>
+        <li>Ran containerised workloads on Docker, EKS, Helm, ECS and ECR.</li>
+        <li>Built monitoring and alerting with CloudWatch, Prometheus, Grafana, Nagios and Wazuh.</li>
+        <li>Strengthened security with IAM, WAF, GuardDuty, Inspector and SSL/TLS.</li>
+        <li>Executed cloud and database migrations using AWS MGN, DMS and lift-and-shift.</li>
+        <li>Administered 50+ Linux/Windows servers, web servers and databases.</li>
+        <li>Cut cloud costs via automation, S3 lifecycle policies and log-retention tuning.</li>
+        <li>Mentored engineers and drove automation and incident resolution.</li>
+      </ul>
+    </div>
+    <div class="certs">
+      <div class="cert"><img src="assets/images/aws-certified-solutions-architect-associate.png" alt="AWS Solutions Architect Associate badge"><h4>AWS Certified Solutions Architect – Associate</h4></div>
+      <div class="cert"><img src="assets/images/aws-certified-cloud-practitioner.png" alt="AWS Cloud Practitioner badge"><h4>AWS Certified Cloud Practitioner</h4></div>
+      <div class="cert"><img src="assets/images/aws-certified-ai-practitioner.png" alt="AWS AI Practitioner badge"><h4>AWS Certified AI Practitioner</h4></div>
+    </div>
+  </div>
+</div></section>
 
-        <section id="skills" class="content-section tech-skills-section">
-            <div class="container">
-                <h2>Technical Skills</h2>
-                <div class="skills-category">
-                    <h3>AWS Services</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-ec2.svg" alt="EC2 Icon" loading="lazy">
-                            <span>EC2</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-s3.svg" alt="S3 Icon" loading="lazy">
-                            <span>S3</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-vpc.svg" alt="VPC Icon" loading="lazy">
-                            <span>VPC</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-lambda.svg" alt="Lambda Icon" loading="lazy">
-                            <span>Lambda</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-rds.svg" alt="RDS Icon" loading="lazy">
-                            <span>RDS</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-iam.svg" alt="IAM Icon" loading="lazy">
-                            <span>IAM</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-eks.svg" alt="EKS Icon" loading="lazy">
-                            <span>EKS</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:aws-cloudformation.svg" alt="CloudFormation Icon" loading="lazy">
-                            <span>CloudFormation</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="skills-category">
-                    <h3>DevOps Tools & Concepts</h3>
-                    <div class="skills-grid">
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:docker-icon.svg" alt="Docker Icon" loading="lazy">
-                            <span>Docker</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:kubernetes.svg" alt="Kubernetes Icon" loading="lazy">
-                            <span>Kubernetes</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:jenkins.svg" alt="Jenkins Icon" loading="lazy">
-                            <span>Jenkins</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:terraform-icon.svg" alt="Terraform Icon" loading="lazy">
-                            <span>Terraform</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:ansible.svg" alt="Ansible Icon" loading="lazy">
-                            <span>Ansible</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:git-icon.svg" alt="Git Icon" loading="lazy">
-                            <span>Git</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:prometheus.svg" alt="Prometheus Icon" loading="lazy">
-                            <span>Prometheus</span>
-                        </div>
-                        <div class="skill-item">
-                            <img src="https://api.iconify.design/logos:grafana.svg" alt="Grafana Icon" loading="lazy">
-                            <span>Grafana</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="contact"><div class="wrap reveal"><div class="contact">
+  <p class="eyebrow">Contact</p><h2 style="margin-bottom:1rem">Let's work together</h2>
+  <p>Open to new projects, opportunities and collaborations. Based in Pune, India.</p>
+  <a class="btn primary" href="mailto:surajmohite405@gmail.com">surajmohite405@gmail.com</a>
+  <div class="socials">
+    <a class="btn" href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Surajmohite16" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+</main>
 
-        <section id="projects" class="content-section">
-            <div class="container">
-                <h2>My Projects</h2>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+1+Image" alt="Project One">
-                        <div class="project-info">
-                            <h3>Serverless Web App on AWS</h3>
-                            <p>Built a scalable serverless web application using AWS Lambda, API Gateway, DynamoDB, and S3. Implemented CI/CD with CodePipeline.</p>
-                            <div class="project-tags">
-                                <span>AWS Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>S3</span><span>CI/CD</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+2+Image" alt="Project Two">
-                        <div class="project-info">
-                            <h3>Kubernetes Cluster Deployment</h3>
-                            <p>Automated deployment of a highly available Kubernetes cluster on AWS EKS using Terraform. Configured Prometheus and Grafana for monitoring.</p>
-                            <div class="project-tags">
-                                <span>Kubernetes</span><span>EKS</span><span>Terraform</span><span>Prometheus</span><span>Grafana</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+3+Image" alt="Project Three">
-                        <div class="project-info">
-                            <h3>Automated Infrastructure with Ansible</h3>
-                            <p>Developed Ansible playbooks to provision and configure EC2 instances, install dependencies, and deploy applications automatically.</p>
-                            <div class="project-tags">
-                                <span>Ansible</span><span>EC2</span><span>Bash Scripting</span><span>Linux</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+3+Image" alt="Project Three">
-                        <div class="project-info">
-                            <h3>Automated Infrastructure with Terraform</h3>
-                            <p>Developed Ansible playbooks to provision and configure EC2 instances, install dependencies, and deploy applications automatically.</p>
-                            <div class="project-tags">
-                                <span>Ansible</span><span>EC2</span><span>Bash Scripting</span><span>Linux</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+3+Image" alt="Project Three">
-                        <div class="project-info">
-                            <h3>Automated Infrastructure with CloudFormation</h3>
-                            <p>Developed Ansible playbooks to provision and configure EC2 instances, install dependencies, and deploy applications automatically.</p>
-                            <div class="project-tags">
-                                <span>Ansible</span><span>EC2</span><span>Bash Scripting</span><span>Linux</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://via.placeholder.com/500x300?text=Project+3+Image" alt="Project Three">
-                        <div class="project-info">
-                            <h3>Automated Infrastructure with Lambda</h3>
-                            <p>Developed Ansible playbooks to provision and configure EC2 instances, install dependencies, and deploy applications automatically.</p>
-                            <div class="project-tags">
-                                <span>Ansible</span><span>EC2</span><span>Bash Scripting</span><span>Linux</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="content-section">
-            <div class="container">
-                <h2>Experience & Certifications</h2>
-                <div class="experience-grid">
-                    <div class="timeline">
-                        <h3>Work Experience</h3>
-                        <div class="timeline-item">
-                            <h4>Senior Cloud-Ops Engineer<br>@Hostin Services Pvt. Ltd. (cloud.in)</h4>
-                            <span>April 2022 - Present</span>
-<ul>
-    <li>Designed and managed highly available AWS infrastructure using EC2, VPC, ALB, S3, RDS, CloudFront, IAM, and Lambda.</li>
-
-    <li>Automated infrastructure and deployments using Terraform, CloudFormation, AWS Lambda, Python, and CI/CD pipelines (Jenkins, GitHub Actions, CodePipeline).</li>
-
-    <li>Managed containerized applications with Docker, Kubernetes (EKS), Helm, ECS, and Amazon ECR.</li>
-
-    <li>Implemented monitoring and alerting using CloudWatch, Prometheus, Grafana, Nagios, and Wazuh.</li>
-
-    <li>Enhanced cloud security using IAM, WAF, GuardDuty, Inspector, SSL/TLS, and security best practices.</li>
-
-    <li>Executed cloud and database migrations using AWS MGN, AWS DMS, and Lift-and-Shift strategies.</li>
-
-    <li>Administered 50+ Linux/Windows servers, web servers, and databases while maintaining high availability.</li>
-
-    <li>Optimized cloud costs through automation, S3 lifecycle policies, CloudWatch log retention, and storage optimization.</li>
-
-    <li>Collaborated with cross-functional teams, mentored engineers, and drove automation, incident resolution, and continuous improvement.</li>
-</ul>
-                        </div>
-                    </div>
-                    <div class="certifications">
-                        <h3>Certifications</h3>
-                        <div class="certification-item">
-                            <div class="cert-details">
-                                <h4>AWS Certified Solutions Architect – Associate (SAA-C03)</h4>
-                                <p>Issued: [Month Year] | <a href="#" target="_blank">Verify Credential <i class="fas fa-external-link-alt"></i></a></p>
-                            </div>
-                            <img src="assets/images/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect - Associate Badge" class="cert-badge-image">
-                        </div>
-                        <div class="certification-item">
-                            <div class="cert-details">
-                                <h4>AWS Certified Cloud Practitioner<br>(CLF-C01)</h4>
-                                <p>Issued: [Month Year] | <a href="#" target="_blank">Verify Credential <i class="fas fa-external-link-alt"></i></a></p>
-                            </div>
-                            <img src="assets/images/aws-certified-cloud-practitioner.png" alt="AWS Certified DevOps Engineer - Professional Badge" class="cert-badge-image">
-                        </div>
-                        <div class="certification-item">
-                            <div class="cert-details">
-                                <h4>AWS Certified AI Practitioner (AIF-C01)</h4>
-                                <p>Issued: [Month Year] | <a href="#" target="_blank">Verify Credential <i class="fas fa-external-link-alt"></i></a></p>
-                            </div>
-                            <img src="assets/images/aws-certified-ai-practitioner.png" alt="Certified Kubernetes Administrator Badge" class="cert-badge-image">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="content-section">
-            <div class="container">
-                <h2>Get In Touch</h2>
-                <p class="contact-intro">I'm always open to discussing new projects, job opportunities, or collaborations.<br>Feel free to send me a message!</p>
-                
-                <p style="text-align: center; margin-bottom: 2rem;"><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent-color); font-size: 1.3rem;"></i> Pune, India</p>
-
-                <div class="contact-info">
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:surajmohite405@gmail.com">surajmohite405@gmail.com</a></p>
-                    <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank">LinkedIn Profile</a></p>
-                    <p><i class="fab fa-github"></i> <a href="https://github.com/Surajmohite16" target="_blank">GitHub Profile</a></p>
-                </div>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Your Email" required>
-                    <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
-                    <button type="submit" class="cta-button primary">Send Message</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Suraj Mohite. Built with <i class="fas fa-heart"></i> and code.</p>        
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="script.js"></script>
-
+<footer><div class="wrap">&copy; 2026 Suraj Mohite</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
