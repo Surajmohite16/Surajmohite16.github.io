@@ -170,3 +170,22 @@ footer{padding:3.5rem 0 0;text-align:left;font-size:.93rem}
 
 .avatar,.avatar *{animation:none!important;transform:none!important;transition:none!important}
 .foot a.logo{color:var(--head)}
+
+/* badges: one horizontal scrolling row */
+.badges-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem}
+.badges-head h2{margin-bottom:0}
+.arrows{display:flex;gap:.5rem}
+.badge-wall{display:flex;flex-wrap:nowrap;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:.9rem}
+.badge{flex:0 0 205px;max-width:none;scroll-snap-align:start;padding:1rem;text-align:center}
+.badge .pic{background:#fff;border-radius:12px;height:150px;display:grid;place-items:center;margin-bottom:.9rem}
+.badge .pic img{width:110px;height:110px;object-fit:contain;margin:0}
+.badge h4{font-size:.88rem;line-height:1.35;min-height:2.4em}
+.badge span{margin-top:.5rem;font-size:.78rem}
+
+/* arrows on the left / right sides of the badge row */
+.badge-rail{position:relative}
+.rail-btn{position:absolute;top:calc(50% - 1rem);transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:#111;font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:opacity .25s,background .2s}
+.rail-btn.left{left:-14px}.rail-btn.right{right:-14px}
+.rail-btn:hover{background:var(--accent2);color:#fff}
+.rail-btn:disabled{opacity:0;pointer-events:none}
+@media(max-width:700px){.rail-btn{width:38px;height:38px;font-size:1.05rem}.rail-btn.left{left:-6px}.rail-btn.right{right:-6px}}
