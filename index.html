@@ -1,109 +1,139 @@
-(() => {
-  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Mohite · Senior CloudOps Engineer</title>
+<meta name="description" content="Suraj Mohite, Senior CloudOps Engineer in Pune. AWS, Kubernetes, Terraform, DevOps and AIOps.">
+<link rel="icon" type="image/png" href="assets/images/cloud-computing.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<nav class="float-social" aria-label="Social links">
+  <a href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+  <a href="https://github.com/Surajmohite16" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
+  <a href="mailto:surajmohite405@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.6 7.8 6.1 7.8-6.1H4.2zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9v10.1h16V7.9z"/></svg></a>
+</nav>
+<button class="totop" id="totop" aria-label="Back to top">&uarr;</button>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#home">suraj<span>.</span>cloud</a>
+  <ul class="links">
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="tools">
+    <button class="icon-btn" id="theme" aria-label="Toggle theme">☀</button>
+    <button class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav></div></header>
 
-  /* theme */
-  const btn = $('#theme');
-  const set = t => { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} btn.textContent = t === 'dark' ? '☀' : '☾'; };
-  let saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  set(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-  btn.onclick = () => set(root.dataset.theme === 'dark' ? 'light' : 'dark');
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <p class="eyebrow">Hello, I'm</p>
+    <h1 class="grad">Suraj Mohite</h1>
+    <p class="role"><span id="type">Senior CloudOps Engineer</span><i class="caret"></i></p>
+    <p class="lead">I design secure, scalable and intelligent cloud platforms with AWS, Kubernetes, DevOps and AIOps.</p>
+    <div class="btns"><a class="btn primary magnetic" href="#projects">View Projects</a><a class="btn magnetic" href="docs/your_resume.pdf" target="_blank" rel="noopener">Download Resume</a></div>
+    <div class="badges"><span>AWS</span><span>Kubernetes</span><span>Terraform</span><span>ArgoCD</span><span>CI/CD</span></div>
+  </div>
+  <div class="avatar"><img src="assets/images/profile-pic.jpeg" alt="Portrait of Suraj Mohite"></div>
+</div></section>
 
-  /* mobile menu */
-  const menu = $('#menu'), links = $('.links');
-  menu.onclick = () => { links.classList.toggle('open'); menu.setAttribute('aria-expanded', links.classList.contains('open')); };
-  links.addEventListener('click', e => e.target.tagName === 'A' && links.classList.remove('open'));
+<section id="about"><div class="wrap reveal">
+  <p class="eyebrow">About</p><h2>Building reliable cloud platforms</h2>
+  <div class="about">
+    <div>
+      <p>I'm a Senior CloudOps Engineer with 4+ years of experience designing, deploying and managing secure, highly available infrastructure on AWS. I focus on cloud operations, infrastructure automation, containers, Kubernetes and DevOps practices.</p>
+      <p>My work spans enterprise-grade architectures, CI/CD pipelines, infrastructure as code (Terraform, CloudFormation), cost optimisation, and proactive monitoring and incident management.</p>
+      <p>I'm continuously growing in Cloud Architecture, SRE, Platform Engineering, AIOps and MLOps, aiming to build modern, automated and resilient cloud ecosystems.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="4">4+</b><span>Years of experience</span></div>
+      <div class="stat"><b data-count="50">50+</b><span>Servers administered</span></div>
+      <div class="stat"><b data-count="3">3</b><span>AWS certifications</span></div>
+    </div>
+  </div>
+</div></section>
 
-  /* reveal with stagger */
-  $$('.projects, .grid-skills').forEach(g => $$('.card, .skill', g).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--i', i % 8); }));
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: .1 });
-  $$('.reveal').forEach(el => io.observe(el));
+<section id="skills"><div class="wrap reveal">
+  <p class="eyebrow">Skills</p><h2>Technical toolkit</h2>
+  <h3 class="cat">AWS services</h3><div class="grid-skills"><div class="skill"><img src="assets/images/ec2.svg" alt="" loading="lazy"><span>EC2</span></div><div class="skill"><img src="assets/images/s3.svg" alt="" loading="lazy"><span>S3</span></div><div class="skill"><img src="assets/images/vpc.svg" alt="" loading="lazy"><span>VPC</span></div><div class="skill"><img src="assets/images/lambda.svg" alt="" loading="lazy"><span>Lambda</span></div><div class="skill"><img src="assets/images/rds.svg" alt="" loading="lazy"><span>RDS</span></div><div class="skill"><img src="assets/images/iam.svg" alt="" loading="lazy"><span>IAM</span></div><div class="skill"><img src="assets/images/eks.svg" alt="" loading="lazy"><span>EKS</span></div><div class="skill"><img src="assets/images/cloudformation.svg" alt="" loading="lazy"><span>CloudFormation</span></div></div>
+  <h3 class="cat">DevOps tools</h3><div class="grid-skills"><div class="skill"><img src="assets/images/docker.svg" alt="" loading="lazy"><span>Docker</span></div><div class="skill"><img src="assets/images/kubernetes.svg" alt="" loading="lazy"><span>Kubernetes</span></div><div class="skill"><img src="assets/images/jenkins.svg" alt="" loading="lazy"><span>Jenkins</span></div><div class="skill"><img src="assets/images/terraform.svg" alt="" loading="lazy"><span>Terraform</span></div><div class="skill"><img src="assets/images/ansible.svg" alt="" loading="lazy"><span>Ansible</span></div><div class="skill"><img src="assets/images/git.svg" alt="" loading="lazy"><span>Git</span></div><div class="skill"><img src="assets/images/prometheus.svg" alt="" loading="lazy"><span>Prometheus</span></div><div class="skill"><img src="assets/images/grafana.svg" alt="" loading="lazy"><span>Grafana</span></div></div>
+</div></section>
 
-  /* nav scroll-spy */
-  const nav = $$('.links a');
-  const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && nav.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id))), { rootMargin: '-45% 0px -50% 0px' });
-  $$('section[id]').forEach(s => spy.observe(s));
+<section id="projects"><div class="wrap reveal">
+  <p class="eyebrow">Projects</p><h2>Selected work</h2>
+  <div class="projects">
+    <article class="card"><div class="no">01</div><h3>Serverless Web App on AWS</h3><p>Scalable serverless application using Lambda, API Gateway, DynamoDB and S3, delivered through a CodePipeline CI/CD flow.</p><div class="tags"><span>Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>CodePipeline</span></div></article>
+    <article class="card"><div class="no">02</div><h3>Kubernetes on EKS</h3><p>Highly available EKS cluster provisioned with Terraform, with Prometheus and Grafana for monitoring.</p><div class="tags"><span>EKS</span><span>Terraform</span><span>Prometheus</span><span>Grafana</span></div></article>
+    <article class="card"><div class="no">03</div><h3>Configuration with Ansible</h3><p>Playbooks that provision and configure EC2 instances, install dependencies and deploy applications automatically.</p><div class="tags"><span>Ansible</span><span>EC2</span><span>Bash</span><span>Linux</span></div></article>
+    <article class="card"><div class="no">04</div><h3>Infrastructure as Code with Terraform</h3><p>Reusable Terraform modules for repeatable AWS environments. <em>(Edit this description.)</em></p><div class="tags"><span>Terraform</span><span>AWS</span><span>IaC</span></div></article>
+    <article class="card"><div class="no">05</div><h3>CloudFormation Stacks</h3><p>Declarative AWS stacks for consistent, auditable deployments. <em>(Edit this description.)</em></p><div class="tags"><span>CloudFormation</span><span>AWS</span><span>IaC</span></div></article>
+    <article class="card"><div class="no">06</div><h3>Automation with Lambda</h3><p>Event-driven Python automation for operational tasks and cost control. <em>(Edit this description.)</em></p><div class="tags"><span>Lambda</span><span>Python</span><span>EventBridge</span></div></article>
+  </div>
+</div></section>
 
-  /* count-up */
-  $$('[data-count]').forEach(el => {
-    const end = +el.dataset.count;
-    new IntersectionObserver(([e], o) => {
-      if (!e.isIntersecting) return; o.disconnect();
-      const t0 = performance.now();
-      const tick = t => { const p = Math.min((t - t0) / 1500, 1); el.textContent = Math.round(p * end) + '+'; p < 1 && requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }).observe(el);
-  });
+<section id="experience"><div class="wrap reveal">
+  <p class="eyebrow">Experience</p><h2>Work &amp; certifications</h2>
+  <div class="exp">
+    <div class="job">
+      <h3>Senior CloudOps Engineer</h3>
+      <p class="meta">Hostin Services Pvt. Ltd. (cloud.in) · April 2022 – Present</p>
+      <ul>
+        <li>Designed and managed highly available AWS infrastructure: EC2, VPC, ALB, S3, RDS, CloudFront, IAM, Lambda.</li>
+        <li>Automated infrastructure and deployments with Terraform, CloudFormation, Python and CI/CD (Jenkins, GitHub Actions, CodePipeline).</li>
+        <li>Ran containerised workloads on Docker, EKS, Helm, ECS and ECR.</li>
+        <li>Built monitoring and alerting with CloudWatch, Prometheus, Grafana, Nagios and Wazuh.</li>
+        <li>Strengthened security with IAM, WAF, GuardDuty, Inspector and SSL/TLS.</li>
+        <li>Executed cloud and database migrations using AWS MGN, DMS and lift-and-shift.</li>
+        <li>Administered 50+ Linux/Windows servers, web servers and databases.</li>
+        <li>Cut cloud costs via automation, S3 lifecycle policies and log-retention tuning.</li>
+        <li>Mentored engineers and drove automation and incident resolution.</li>
+      </ul>
+    </div>
+    <div class="certs">
+      <div class="cert"><img src="assets/images/aws-certified-solutions-architect-associate.png" alt="AWS Solutions Architect Associate badge"><h4>AWS Certified Solutions Architect – Associate</h4></div>
+      <div class="cert"><img src="assets/images/aws-certified-cloud-practitioner.png" alt="AWS Cloud Practitioner badge"><h4>AWS Certified Cloud Practitioner</h4></div>
+      <div class="cert"><img src="assets/images/aws-certified-ai-practitioner.png" alt="AWS AI Practitioner badge"><h4>AWS Certified AI Practitioner</h4></div>
+    </div>
+  </div>
+</div></section>
 
-  /* scroll progress */
-  const bar = $('.progress');
-  const onScroll = () => { const h = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+<section id="badges"><div class="wrap reveal">
+  <p class="eyebrow">Badges</p><h2>Digital badges</h2>
+  <div class="badge-wall">
+    <div class="badge"><img src="assets/images/aws-certified-solutions-architect-associate.png" alt="AWS Certified Solutions Architect Associate badge"><h4>Solutions Architect</h4><span>Associate</span></div>
+    <div class="badge"><img src="assets/images/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner badge"><h4>Cloud Practitioner</h4><span>Foundational</span></div>
+    <div class="badge"><img src="assets/images/aws-certified-ai-practitioner.png" alt="AWS Certified AI Practitioner badge"><h4>AI Practitioner</h4><span>Foundational</span></div>
+    <!-- Add more badges: copy a .badge block and change image/title -->
+  </div>
+</div></section>
 
-  /* back to top */
-  const top = $('#totop');
-  addEventListener('scroll', () => top.classList.toggle('show', scrollY > 400), { passive: true });
-  top.onclick = () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+<section id="contact"><div class="wrap reveal"><div class="contact">
+  <p class="eyebrow">Contact</p><h2 style="margin-bottom:1rem">Let's work together</h2>
+  <p>Open to new projects, opportunities and collaborations. Based in Pune, India.</p>
+  <a class="btn primary magnetic" href="mailto:surajmohite405@gmail.com">surajmohite405@gmail.com</a>
+  <div class="socials">
+    <a class="btn magnetic" href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn magnetic" href="https://github.com/Surajmohite16" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+</main>
 
-  /* typing roles */
-  const type = $('#type');
-  if (!reduce) {
-    const roles = ['Senior CloudOps Engineer', 'AWS Solutions Architect', 'Kubernetes & DevOps', 'AIOps Enthusiast'];
-    let r = 0, c = 0, del = false;
-    (function step() {
-      const w = roles[r];
-      type.textContent = w.slice(0, c += del ? -1 : 1);
-      let d = del ? 35 : 75;
-      if (!del && c === w.length) { del = true; d = 1600; }
-      else if (del && c === 0) { del = false; r = (r + 1) % roles.length; d = 350; }
-      setTimeout(step, d);
-    })();
-  }
-
-  if (!fine || reduce) return;
-
-  /* cursor glow */
-  const glow = $('.glow');
-  addEventListener('pointermove', e => { glow.style.opacity = 1; glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
-  document.addEventListener('mouseleave', () => glow.style.opacity = 0);
-
-  /* 3D tilt + spotlight */
-  $$('.card, .skill, .stat').forEach(el => {
-    const max = el.classList.contains('skill') ? 14 : 8;
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
-      el.style.transform = `perspective(700px) rotateX(${(.5 - y) * max}deg) rotateY(${(x - .5) * max}deg) translateY(-4px)`;
-    });
-    el.addEventListener('pointerleave', () => el.style.transform = '');
-  });
-
-  /* particle network background */
-  const cv = $('#bg'), ctx = cv.getContext('2d');
-  let W, H, pts = [], mouse = { x: -999, y: -999 }, run = true;
-  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; pts = Array.from({ length: Math.min(70, W / 18 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12 })); };
-  size(); addEventListener('resize', size);
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  document.addEventListener('visibilitychange', () => { run = !document.hidden; run && draw(); });
-  function draw() {
-    if (!run) return;
-    ctx.clearRect(0, 0, W, H);
-    const col = getComputedStyle(root).getPropertyValue('--accent2').trim() || '#38bdf8';
-    ctx.fillStyle = ctx.strokeStyle = col;
-    for (const p of pts) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < 120) { p.x += dx / d * .35; p.y += dy / d * .35; }
-      ctx.globalAlpha = .5; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
-    }
-    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
-      const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-      if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .25; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#home">suraj<span>.</span>cloud</a><p>Senior CloudOps Engineer building secure, scalable and automated cloud platforms on AWS.</p>
+      <div class="fsoc"><a href="https://www.linkedin.com/in/surajmohite-cloud-devops-engineer" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="https://github.com/Surajmohite16" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a><a href="mailto:surajmohite405@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.6 7.8 6.1 7.8-6.1H4.2zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9v10.1h16V7.9z"/></svg></a></div></div>
+    <div><h4>Quick links</h4><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#badges">Badges</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>Get in touch</h4><ul><li><a href="mailto:surajmohite405@gmail.com">surajmohite405@gmail.com</a></li><li>Pune, India</li><li><a href="docs/your_resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">&copy; 2026 Suraj Mohite. All rights reserved.</div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
