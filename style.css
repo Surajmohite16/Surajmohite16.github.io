@@ -17,7 +17,7 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:2.5rem}
 
 /* nav */
 header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+header nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.15rem;color:var(--head)}
 .logo span{color:var(--accent)}
 .links{display:flex;gap:1.6rem;list-style:none}
@@ -149,8 +149,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .float-social svg,.fsoc svg{width:20px;height:20px;fill:currentColor}
 
 /* badges */
-.badge-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem}
-.badge{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;text-align:center}
+.badge-wall{display:flex;flex-wrap:nowrap;gap:1.2rem;overflow-x:auto;padding-bottom:.5rem}
+.badge{flex:1 0 190px;max-width:260px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;text-align:center}
 .badge img{width:120px;height:120px;object-fit:contain;margin:0 auto .8rem}
 .badge h4{font-size:.9rem}
 .badge span{display:block;color:var(--muted);font-size:.8rem;margin-top:.2rem}
@@ -167,3 +167,6 @@ footer{padding:3.5rem 0 0;text-align:left;font-size:.93rem}
 .foot-bottom{border-top:1px solid var(--line);padding:1.2rem 0;text-align:center;color:var(--muted);font-size:.85rem}
 @media(max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media(max-width:700px){.float-social{display:none}.totop{right:14px;bottom:16px}}
+
+.avatar,.avatar *{animation:none!important;transform:none!important;transition:none!important}
+.foot a.logo{color:var(--head)}
