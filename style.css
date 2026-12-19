@@ -35,7 +35,6 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .hero p.lead{max-width:540px;color:var(--muted);font-size:1.08rem;margin-bottom:2rem}
 .btns{display:flex;gap:.8rem;flex-wrap:wrap}
 .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--head);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#111;box-shadow:0 8px 24px -8px var(--accent)}
 .avatar{justify-self:center;width:min(300px,70vw);aspect-ratio:1;border-radius:50%;padding:6px;background:conic-gradient(var(--accent),var(--accent2),var(--accent))}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--bg)}
@@ -94,7 +93,7 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.88rem;bord
 }
 
 /* ===== v2: motion & interaction ===== */
-body::before{animation:drift 18s ease-in-out infinite alternate}
+body::before{animation:drift 50s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-2%,3%,0) scale(1.08)}}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
@@ -102,18 +101,13 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:100;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
+.glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.7,.2,1);
  background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 22%,transparent),transparent 65%);will-change:transform}
 .grad{background:linear-gradient(100deg,var(--head) 30%,var(--accent) 60%,var(--accent2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200% center}}
 .caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.avatar{animation:float 6s ease-in-out infinite;box-shadow:0 0 60px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
-@keyframes float{50%{transform:translateY(-14px)}}
-.avatar{background-size:100%;animation:float 6s ease-in-out infinite,spin 10s linear infinite}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.avatar{background:conic-gradient(from var(--a),var(--accent),var(--accent2),var(--accent))}
-@keyframes spin{to{--a:360deg}}
+.avatar{box-shadow:0 0 60px -10px color-mix(in srgb,var(--accent) 50%,transparent)}
 
 /* magnetic buttons + shine sweep */
 .btn{position:relative;overflow:hidden;will-change:transform;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
@@ -123,20 +117,53 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .btn.primary:hover{box-shadow:0 14px 34px -8px var(--accent)}
 
 /* tilt + spotlight cards */
-.card,.skill,.stat,.cert{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
-.card::before,.skill::before,.stat::before,.cert::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+.card,.skill,.stat{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .25s,box-shadow .25s;will-change:transform}
+.card::before,.skill::before,.stat::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 20%,transparent),transparent 70%)}
-.card:hover::before,.skill:hover::before,.stat:hover::before,.cert:hover::before{opacity:1}
-.card:hover,.cert:hover,.stat:hover{box-shadow:0 22px 44px -22px color-mix(in srgb,var(--accent) 55%,transparent)}
+.card:hover::before,.skill:hover::before,.stat:hover::before{opacity:1}
+.card:hover,.stat:hover{box-shadow:0 22px 44px -22px color-mix(in srgb,var(--accent) 55%,transparent)}
 .skill img{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.skill:hover img{transform:translateY(-4px) scale(1.2) rotate(-4deg)}
+.skill:hover img{transform:translateY(-4px) scale(1.15)}
 .tags span{transition:transform .2s,background .2s}
 .tags span:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent2) 28%,transparent)}
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover::after,.links a.active::after{transform:scaleX(1)}
-.job{transition:padding-left .3s}.job:hover{padding-left:2rem}
 .reveal{transition-timing-function:cubic-bezier(.2,.8,.2,1)}
 .projects .card.reveal,.grid-skills .skill.reveal{transition-delay:calc(var(--i,0)*70ms)}
-@media(hover:none){.glow{display:none}.card,.skill,.stat,.cert{transform:none!important}}
-@media(prefers-reduced-motion:reduce){body::before,.avatar,.grad,.caret{animation:none}.btn::after{display:none}}
+@media(hover:none){.glow{display:none}.card,.skill,.stat{transform:none!important}}
+@media(prefers-reduced-motion:reduce){body::before,.grad,.caret{animation:none}.btn::after{display:none}}
+
+/* static shine on buttons (no movement) */
+.btn::after{left:0;width:100%;transform:none;opacity:0;transition:opacity .3s;background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.3) 50%,transparent 85%)}
+.btn:hover::after{left:0;opacity:1}
+
+/* back to top */
+.totop{position:fixed;right:20px;bottom:24px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--accent);color:#111;font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:0 10px 26px -8px var(--accent);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.totop.show{opacity:1;visibility:visible}
+
+/* floating socials (right, middle) */
+.float-social{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:.55rem;padding:.55rem;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(10px)}
+.float-social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:color .2s,background .2s}
+.float-social a:hover{color:#111;background:var(--accent)}
+.float-social svg,.fsoc svg{width:20px;height:20px;fill:currentColor}
+
+/* badges */
+.badge-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.2rem}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1rem;text-align:center}
+.badge img{width:120px;height:120px;object-fit:contain;margin:0 auto .8rem}
+.badge h4{font-size:.9rem}
+.badge span{display:block;color:var(--muted);font-size:.8rem;margin-top:.2rem}
+
+/* footer */
+footer{padding:3.5rem 0 0;text-align:left;font-size:.93rem}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem}
+.foot p{color:var(--muted);max-width:340px;margin-top:.8rem}
+.foot h4{font-size:.95rem;margin-bottom:1rem}
+.foot ul{list-style:none;display:grid;gap:.55rem}
+.foot a{color:var(--muted);transition:color .2s}.foot a:hover{color:var(--accent)}
+.fsoc{display:flex;gap:.6rem;margin-top:1rem}
+.fsoc a{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.foot-bottom{border-top:1px solid var(--line);padding:1.2rem 0;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){.float-social{display:none}.totop{right:14px;bottom:16px}}
