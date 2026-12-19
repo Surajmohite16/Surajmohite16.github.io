@@ -42,6 +42,11 @@
   const onScroll = () => { const h = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* back to top */
+  const top = $('#totop');
+  addEventListener('scroll', () => top.classList.toggle('show', scrollY > 400), { passive: true });
+  top.onclick = () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+
   /* typing roles */
   const type = $('#type');
   if (!reduce) {
@@ -64,17 +69,8 @@
   addEventListener('pointermove', e => { glow.style.opacity = 1; glow.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
   document.addEventListener('mouseleave', () => glow.style.opacity = 0);
 
-  /* magnetic buttons */
-  $$('.magnetic').forEach(b => {
-    b.addEventListener('pointermove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`;
-    });
-    b.addEventListener('pointerleave', () => b.style.transform = '');
-  });
-
   /* 3D tilt + spotlight */
-  $$('.card, .skill, .stat, .cert').forEach(el => {
+  $$('.card, .skill, .stat').forEach(el => {
     const max = el.classList.contains('skill') ? 14 : 8;
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -87,7 +83,7 @@
   /* particle network background */
   const cv = $('#bg'), ctx = cv.getContext('2d');
   let W, H, pts = [], mouse = { x: -999, y: -999 }, run = true;
-  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; pts = Array.from({ length: Math.min(70, W / 18 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 })); };
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; pts = Array.from({ length: Math.min(70, W / 18 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12 })); };
   size(); addEventListener('resize', size);
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   document.addEventListener('visibilitychange', () => { run = !document.hidden; run && draw(); });
@@ -100,7 +96,7 @@
       p.x += p.vx; p.y += p.vy;
       if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
       const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < 120) { p.x += dx / d * 1.2; p.y += dy / d * 1.2; }
+      if (d < 120) { p.x += dx / d * .35; p.y += dy / d * .35; }
       ctx.globalAlpha = .5; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
     }
     for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
