@@ -47,6 +47,14 @@
   addEventListener('scroll', () => top.classList.toggle('show', scrollY > 400), { passive: true });
   top.onclick = () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 
+  /* badge row arrows */
+  const wall = $('#badgeWall');
+  const prev = $('#bprev'), next = $('#bnext');
+  const by = d => wall.scrollBy({ left: d * wall.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' });
+  const sync = () => { prev.disabled = wall.scrollLeft < 8; next.disabled = wall.scrollLeft > wall.scrollWidth - wall.clientWidth - 8; };
+  prev.onclick = () => by(-1); next.onclick = () => by(1);
+  wall.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+
   /* typing roles */
   const type = $('#type');
   if (!reduce) {
